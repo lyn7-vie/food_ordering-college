@@ -1,0 +1,5 @@
+@media (max-width: 900px) {
+  .side-option p {
+    display: none;
+  }
+}
