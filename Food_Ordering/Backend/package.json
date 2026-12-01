@@ -7,7 +7,7 @@
   "main": "Server.js",
   "type": "module",
   "scripts": {
-    "server": "nodemon Server.js"
+    "start": "node Server.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

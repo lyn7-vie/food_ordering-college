@@ -13,7 +13,19 @@ import RouterOrder from "./Routes/Order_Route.js";
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const app = express();
-const port = 4000;
+const port = process.env.PORT || 4000;
+
+const allowedOrigins = [
+  "https://foodfrontend.netlify.app",
+  "https://adminfrontend.netlify.app",
+];
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+  }),
+);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,5 +50,5 @@ app.get("/", (req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`Server Started on http://localhost:${port}`);
+  console.log(`Server running on port ${port}`);
 });
